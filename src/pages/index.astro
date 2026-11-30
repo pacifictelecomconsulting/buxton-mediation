@@ -55,19 +55,27 @@ const testimonials = [
 		name: 'Nassim Baharian',
 		role: 'Associate',
 		firm: 'Singleton Urquhart Reynolds Vogel LLP',
-		quote:
-			'I would not hesitate to recommend Peter Buxton as a mediator.\n\nPeter demonstrated exceptional professionalism and dedication throughout the mediation. He took the time to speak with counsel and the parties in advance, remained fully engaged throughout the process, and was genuinely committed to helping the parties reach a resolution.',
+		date: 'July 2026',
+		quote: 'I would not hesitate to recommend him as a mediator.',
+		full: [
+			"\u201CI was very impressed with professionalism and dedication demonstrated throughout the mediation I recently did with Peter. He took the time to speak with counsel and the parties in advance, which helped ensure a productive mediation from the outset.",
+			"Throughout the process, he worked diligently, remained engaged, and was genuinely committed to helping the parties reach a resolution.  I would not hesitate to recommend him as a mediator.\u201D",
+		],
 	},
-
+	{
+		name: 'Fran\u00E7ois LeTourneux',
+		role: 'Counsel',
+		firm: 'City of Vancouver Legal Services',
+		date: 'November 2026',
+		quote:
+			'He quickly earned the confidence of all participants through his command of the file, thoughtful approach, and ability to navigate challenging issues constructively.',
+		full: [
+			"Peter was the mediator in a significant brain injury matter in which I acted for one of the parties. The case was complex, both in terms of liability and damages, involving policy versus operational considerations, conflicting factual evidence, pre-existing medical conditions, accounting issues, and market analysis.",
+			"Peter came to the mediation well prepared, with a thorough grasp of both the legal and factual issues. He quickly earned the confidence of all participants through his command of the file, thoughtful approach, and ability to navigate challenging issues constructively.",
+			"It is often said that a good settlement leaves both parties equally unhappy. In this case, however, both parties left the mediation highly satisfied with the outcome. That result is a testament to Peter's skill, judgment, and effectiveness as a mediator. I have no hesitation in recommending him.",
+		],
+	},
 ];
-
-function splitQuote(quote) {
-	const [firstParagraph, ...restParagraphs] = quote.split('\n\n');
-	const sentenceEnd = firstParagraph.indexOf('. ');
-	const firstSentence = sentenceEnd === -1 ? firstParagraph : firstParagraph.slice(0, sentenceEnd + 1);
-	const restOfFirst = sentenceEnd === -1 ? '' : firstParagraph.slice(sentenceEnd + 1);
-	return { firstSentence, restOfFirst, restParagraphs };
-}
 
 const faqs = [
 	{
@@ -364,41 +372,45 @@ const hexTinyLight = `<svg viewBox="0 0 174 200" width="12" height="14" aria-hid
 				<svg viewBox="0 0 174 200" class="pointer-events-none absolute -right-16 top-8 -z-10 h-[120%] w-auto opacity-[0.05]" aria-hidden="true">
 					<polygon points={HEX} class="hex-line" stroke-width="1.2" vector-effect="non-scaling-stroke" />
 				</svg>
-				<div class="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-					<div class="max-w-2xl">
-					
-						<h2 class="mt-4 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-							What Counsel Say
-						</h2>
-					</div>
-					<div id="testimonial-carousel" class="mt-10 max-w-3xl">
-						<div class="relative min-h-[360px] sm:min-h-[280px]" data-testimonial-track>
-							{testimonials.map((t, i) => {
-								const q = splitQuote(t.quote);
-								return (
-									<figure
-										class={`testimonial-slide absolute inset-0 ${i === 0 ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
-										data-testimonial-slide
-										aria-hidden={i === 0 ? 'false' : 'true'}
+				<div class="mx-auto max-w-[1100px] px-6 py-12 sm:py-14">
+					<h2 class="text-center font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+						What Counsel Say
+					</h2>
+					<div id="testimonials" class="mt-10 grid md:grid-cols-2">
+						{testimonials.map((t, i) => (
+							<figure class={`flex flex-col text-left ${i === 0 ? 'pb-10 md:pb-0 md:pr-14' : 'border-t border-white/15 pt-10 md:border-l md:border-t-0 md:pl-14 md:pt-0'}`}>
+								<blockquote>
+									<p class="font-serif text-lg italic leading-relaxed text-white sm:text-xl">
+										<span aria-hidden="true">&ldquo;</span>{t.quote}<span aria-hidden="true">&rdquo;</span>
+									</p>
+								</blockquote>
+								<figcaption class="mt-5">
+									<p class="font-semibold text-white">{t.name}</p>
+									<p class="text-sm text-white/60">{t.role} · {t.firm}</p>
+									<p class="text-sm text-white/45">{t.date}</p>
+								</figcaption>
+								<div class="mt-4">
+									<button
+										type="button"
+										class="text-sm font-semibold text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+										aria-expanded="false"
+										aria-controls={`testimonial-full-${i}`}
+										data-testimonial-toggle
 									>
-										
-										<blockquote class="mt-2 max-w-[650px] font-serif text-white/90">
-											<p class="text-xl italic leading-snug text-white sm:text-2xl">
-												<em class="italic">{q.firstSentence}</em>{q.restOfFirst}
-											</p>
-											{q.restParagraphs.map((p) => (
-												<p class="mt-3 text-base leading-relaxed text-white/75 sm:text-lg">{p}</p>
-											))}
-										</blockquote>
-										<figcaption class="mt-4 border-t border-white/15 pt-3">
-											<p class="font-semibold text-white">{t.name ?? t.role}</p>
-											<p class="text-sm text-white/60">{t.name ? `${t.role} · ${t.firm}` : t.firm}</p>
-										</figcaption>
-									</figure>
-								);
-							})}
-						</div>
-
+										<span data-label>Read full testimonial</span> <span aria-hidden="true" data-arrow>&rarr;</span>
+									</button>
+								</div>
+								<div
+									id={`testimonial-full-${i}`}
+									class="mt-4 hidden text-base leading-relaxed text-white/75"
+									data-full
+								>
+									{t.full.map((p, pi) => (
+										<p class={pi > 0 ? 'mt-3' : ''}>{p}</p>
+									))}
+								</div>
+							</figure>
+						))}
 					</div>
 				</div>
 			</section>
@@ -717,66 +729,17 @@ const hexTinyLight = `<svg viewBox="0 0 174 200" width="12" height="14" aria-hid
 		</script>
 		<script is:inline>
 			(function () {
-				var root = document.getElementById('testimonial-carousel');
-				if (!root) return;
-				var slides = root.querySelectorAll('[data-testimonial-slide]');
-				var dots = root.querySelectorAll('[data-testimonial-dot]');
-				var prevBtn = root.querySelector('[data-testimonial-prev]');
-				var nextBtn = root.querySelector('[data-testimonial-next]');
-				var track = root.querySelector('[data-testimonial-track]');
-				var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-				var index = 0;
-				var timer = null;
-
-				function show(i) {
-					index = (i + slides.length) % slides.length;
-					slides.forEach(function (slide, si) {
-						var active = si === index;
-						slide.classList.toggle('opacity-100', active);
-						slide.classList.toggle('opacity-0', !active);
-						slide.classList.toggle('pointer-events-none', !active);
-						slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+				document.querySelectorAll('[data-testimonial-toggle]').forEach(function (btn) {
+					btn.addEventListener('click', function () {
+						var fig = btn.closest('figure');
+						var full = fig.querySelector('[data-full]');
+						var open = btn.getAttribute('aria-expanded') === 'true';
+						btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+						btn.querySelector('[data-label]').textContent = open ? 'Read full testimonial' : 'Show less';
+						btn.querySelector('[data-arrow]').innerHTML = open ? '&rarr;' : '&uarr;';
+						full.classList.toggle('hidden', open);
 					});
-					dots.forEach(function (dot, di) {
-						dot.classList.toggle('bg-white', di === index);
-						dot.classList.toggle('bg-white/30', di !== index);
-					});
-				}
-				function next() { show(index + 1); }
-				function prev() { show(index - 1); }
-				function stopAutoplay() {
-					if (timer) { window.clearInterval(timer); timer = null; }
-				}
-				function startAutoplay() {
-					if (reduce || slides.length < 2) return;
-					stopAutoplay();
-					timer = window.setInterval(next, 7000);
-				}
-
-				if (prevBtn) prevBtn.addEventListener('click', function () { prev(); startAutoplay(); });
-				if (nextBtn) nextBtn.addEventListener('click', function () { next(); startAutoplay(); });
-				dots.forEach(function (dot, di) {
-					dot.addEventListener('click', function () { show(di); startAutoplay(); });
 				});
-
-				if (track) {
-					var touchStartX = null;
-					track.addEventListener('touchstart', function (e) {
-						touchStartX = e.changedTouches[0].clientX;
-					}, { passive: true });
-					track.addEventListener('touchend', function (e) {
-						if (touchStartX === null) return;
-						var dx = e.changedTouches[0].clientX - touchStartX;
-						if (Math.abs(dx) > 40) {
-							if (dx < 0) { next(); } else { prev(); }
-							startAutoplay();
-						}
-						touchStartX = null;
-					}, { passive: true });
-				}
-
-				show(0);
-				startAutoplay();
 			})();
 		</script>
 	</body>
