@@ -1,0 +1,40 @@
+---
+interface Props {
+	t: { name: string; role: string; firm: string; date: string; quote: string; full: string[] };
+	i: number;
+	class?: string;
+}
+const { t, i, class: className = '' } = Astro.props;
+---
+<figure class={`flex flex-col text-left ${className}`}>
+	<blockquote>
+		<p class="font-serif text-lg italic leading-relaxed text-white sm:text-xl">
+			<span aria-hidden="true">&ldquo;</span>{t.quote}<span aria-hidden="true">&rdquo;</span>
+		</p>
+	</blockquote>
+	<figcaption class="mt-5">
+		<p class="font-semibold text-white">{t.name}</p>
+		<p class="text-sm text-white/60">{t.role} · {t.firm}</p>
+		<p class="text-sm text-white/45">{t.date}</p>
+	</figcaption>
+	<div class="mt-4">
+		<button
+			type="button"
+			class="text-sm font-semibold text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+			aria-expanded="false"
+			aria-controls={`testimonial-full-${i}`}
+			data-testimonial-toggle
+		>
+			<span data-label>Read full testimonial</span> <span aria-hidden="true" data-arrow>&rarr;</span>
+		</button>
+	</div>
+	<div
+		id={`testimonial-full-${i}`}
+		class="mt-4 hidden text-base leading-relaxed text-white/75"
+		data-full
+	>
+		{t.full.map((p, pi) => (
+			<p class={pi > 0 ? 'mt-3' : ''}>{p}</p>
+		))}
+	</div>
+</figure>

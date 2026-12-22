@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Testimonial from '../components/Testimonial.astro';
 
 const navLinks = [
 	{ href: '#practice', label: 'Practice' },
@@ -73,6 +74,22 @@ const testimonials = [
 			"Peter was the mediator in a significant brain injury matter in which I acted for one of the parties. The case was complex, both in terms of liability and damages, involving policy versus operational considerations, conflicting factual evidence, pre-existing medical conditions, accounting issues, and market analysis.",
 			"Peter came to the mediation well prepared, with a thorough grasp of both the legal and factual issues. He quickly earned the confidence of all participants through his command of the file, thoughtful approach, and ability to navigate challenging issues constructively.",
 			"It is often said that a good settlement leaves both parties equally unhappy. In this case, however, both parties left the mediation highly satisfied with the outcome. That result is a testament to Peter's skill, judgment, and effectiveness as a mediator. I have no hesitation in recommending him.",
+		],
+	},
+	{
+		name: 'Sarah Grewal',
+		role: 'President, Surrey Bar Association',
+		firm: 'Founder and Lawyer, Grewal Litigation',
+		date: 'December 2026',
+		quote:
+			'He is composed, level-headed, reasonable and well versed in the law. He gives careful consideration to competing perspectives and approaches issues with sound judgment and a practical understanding of how they may be resolved.',
+		full: [
+			"I have known Peter Buxton, KC, for many years through the Surrey Bar Association. I began working more closely with Peter last year in my capacity as Vice President of the Association and continue to do so as its current President. Peter is a former President of the Association and continues to serve as a Director at Large.",
+			"Peter has been instrumental in the operation and continued success of the Surrey Bar Association. His contributions extend to matters of governance, the planning and execution of events, and liaising with members of the legal community. His leadership, initiative and ability to anticipate and address issues have been invaluable to the Association. Having assumed the presidency myself, I have a particular appreciation for the extent of his contributions and his longstanding commitment to our local bar.",
+			"I have relied on Peter's judgment on numerous occasions. He is thorough, practical and candid in his advice, and frequently identifies considerations that I may otherwise have overlooked. His commitment extends well beyond regular business hours. I have consulted with Peter on evenings and weekends, and he has consistently made himself available when his assistance was needed.",
+			"In my own practice, I have also benefited from Peter's mentorship and general legal advice. I have considerable respect for his legal acumen and his willingness to share the knowledge and experience he has acquired over the course of his career.",
+			"As my practice is primarily in criminal defence, I have not yet had occasion to retain Peter as a mediator. He does, however, possess the qualities I would seek in a mediator. He is composed, level-headed, reasonable and well versed in the law. He gives careful consideration to competing perspectives and approaches issues with sound judgment and a practical understanding of how they may be resolved.",
+			"Peter's excellent reputation among members of the bar is well deserved. I hold him in the highest regard, both as a lawyer and as a person, and am grateful for his continued guidance and support.",
 		],
 	},
 ];
@@ -377,40 +394,12 @@ const hexTinyLight = `<svg viewBox="0 0 174 200" width="12" height="14" aria-hid
 						What Counsel Say
 					</h2>
 					<div id="testimonials" class="mt-10 grid md:grid-cols-2">
-						{testimonials.map((t, i) => (
-							<figure class={`flex flex-col text-left ${i === 0 ? 'pb-10 md:pb-0 md:pr-14' : 'border-t border-white/15 pt-10 md:border-l md:border-t-0 md:pl-14 md:pt-0'}`}>
-								<blockquote>
-									<p class="font-serif text-lg italic leading-relaxed text-white sm:text-xl">
-										<span aria-hidden="true">&ldquo;</span>{t.quote}<span aria-hidden="true">&rdquo;</span>
-									</p>
-								</blockquote>
-								<figcaption class="mt-5">
-									<p class="font-semibold text-white">{t.name}</p>
-									<p class="text-sm text-white/60">{t.role} · {t.firm}</p>
-									<p class="text-sm text-white/45">{t.date}</p>
-								</figcaption>
-								<div class="mt-4">
-									<button
-										type="button"
-										class="text-sm font-semibold text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-										aria-expanded="false"
-										aria-controls={`testimonial-full-${i}`}
-										data-testimonial-toggle
-									>
-										<span data-label>Read full testimonial</span> <span aria-hidden="true" data-arrow>&rarr;</span>
-									</button>
-								</div>
-								<div
-									id={`testimonial-full-${i}`}
-									class="mt-4 hidden text-base leading-relaxed text-white/75"
-									data-full
-								>
-									{t.full.map((p, pi) => (
-										<p class={pi > 0 ? 'mt-3' : ''}>{p}</p>
-									))}
-								</div>
-							</figure>
+						{testimonials.slice(0, 2).map((t, i) => (
+							<Testimonial t={t} i={i} class={i === 0 ? 'pb-10 md:pb-0 md:pr-14' : 'border-t border-white/15 pt-10 md:border-l md:border-t-0 md:pl-14 md:pt-0'} />
 						))}
+					</div>
+					<div class="mx-auto mt-10 max-w-[720px] border-t border-white/15 pt-10">
+						<Testimonial t={testimonials[2]} i={2} />
 					</div>
 				</div>
 			</section>
